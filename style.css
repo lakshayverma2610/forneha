@@ -1,0 +1,327 @@
+/* ==========================================================================
+   STYLE.CSS - Simple Aesthetic Minimalist Page for Neha
+   Clean, Elegant, Soft Midnight Rose, Zero Clutter
+   ========================================================================== */
+
+:root {
+  --bg-color: #0b0a0e;
+  --card-bg: rgba(22, 20, 28, 0.6);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(255, 117, 140, 0.35);
+
+  --text-pure: #ffffff;
+  --text-main: #eae6f0;
+  --text-secondary: #9b93a8;
+  --text-muted: #6a6275;
+
+  --accent-rose: #ff758c;
+  --accent-gold: #f4c275;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Outfit', -apple-system, system-ui, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  --font-hand: 'Caveat', cursive;
+
+  --radius-card: 20px;
+  --radius-img: 16px;
+  --radius-full: 9999px;
+
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient Canvas Background */
+#ambientCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main Container */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 70px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ---------------------------------------------------------
+   HERO / HEADER
+   --------------------------------------------------------- */
+.hero-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  color: var(--accent-rose);
+  background: rgba(255, 117, 140, 0.1);
+  border: 1px solid rgba(255, 117, 140, 0.25);
+  padding: 5px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 600;
+  color: var(--text-pure);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* Live Counter */
+.live-counter {
+  margin-top: 28px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 18px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.counter-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+.counter-units {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.c-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+}
+
+.c-val {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--text-pure);
+  line-height: 1;
+}
+
+.c-tag {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.c-sep {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin-top: -10px;
+}
+
+/* ---------------------------------------------------------
+   MEMORIES BLOCK (The Little Things)
+   --------------------------------------------------------- */
+.memories-block {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.memory-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.memory-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-rose);
+  box-shadow: 0 0 8px var(--accent-rose);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.memory-text {
+  font-size: 0.98rem;
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+.memory-text strong {
+  color: var(--text-pure);
+  font-weight: 600;
+}
+
+.memory-text em {
+  color: var(--accent-rose);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   SINCERE NOTE BLOCK
+   --------------------------------------------------------- */
+.note-block {
+  background: linear-gradient(135deg, rgba(28, 24, 34, 0.75), rgba(18, 16, 24, 0.85));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 117, 140, 0.2);
+  border-radius: var(--radius-card);
+  padding: 34px 30px;
+  position: relative;
+}
+
+.note-block p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.safe-line {
+  color: var(--text-pure) !important;
+  font-weight: 500;
+}
+
+.note-sign {
+  margin-top: 24px;
+  text-align: right;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent-rose);
+  font-family: var(--font-serif);
+}
+
+/* ---------------------------------------------------------
+   PHOTOS SECTION
+   --------------------------------------------------------- */
+.photos-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.photo-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 12px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+}
+
+.photo-click-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius-img);
+  display: block;
+}
+
+.photo-caption {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--text-pure);
+  text-align: center;
+  padding: 4px 0 2px;
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------- */
+.footer-block {
+  text-align: center;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE DESIGN (Mobile Friendly)
+   --------------------------------------------------------- */
+@media (max-width: 600px) {
+  .page-wrapper {
+    padding: 50px 18px 60px;
+    gap: 30px;
+  }
+  .photos-block {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .gallery-img {
+    height: 280px;
+  }
+  .memories-block, .note-block {
+    padding: 24px 20px;
+  }
+}
